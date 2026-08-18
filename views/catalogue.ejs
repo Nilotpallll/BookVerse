@@ -17,6 +17,7 @@
           <option value="Classic">Classic</option>
           <option value="Lifestyle">Lifestyle</option>
         </select>
+        <input id="searchInput" class="search-box" type="text" placeholder="Search books or authors..." />
       </div>
     </div>
 
@@ -49,17 +50,25 @@
 
 <script>
   const filter = document.getElementById('categoryFilter');
+  const searchInput = document.getElementById('searchInput');
   const cards = document.querySelectorAll('.book-card');
 
-  filter.addEventListener('change', (event) => {
-    const selected = event.target.value;
+  function applyFilters() {
+    const selected = filter.value;
+    const query = searchInput.value.trim().toLowerCase();
 
     cards.forEach((card) => {
       const category = card.dataset.category;
-      const matches = selected === 'all' || category === selected;
-      card.style.display = matches ? 'block' : 'none';
+      const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
+      const author = card.querySelector('p')?.textContent.toLowerCase() || '';
+      const matchesCategory = selected === 'all' || category === selected;
+      const matchesSearch = !query || title.includes(query) || author.includes(query);
+      card.style.display = matchesCategory && matchesSearch ? 'block' : 'none';
     });
-  });
+  }
+
+  filter.addEventListener('change', applyFilters);
+  searchInput.addEventListener('input', applyFilters);
 </script>
 
 <%- include('partials/footer') %>
