@@ -138,13 +138,14 @@ app.post('/cart/add/:id', async (req, res) => {
       return res.redirect('/catalogue');
     }
 
+    const qty = Math.max(1, parseInt(req.body.qty || '1', 10) || 1);
     const cart = getCart(req);
     const index = cart.findIndex(item => item.id === book._id.toString());
 
     if (index >= 0) {
-      cart[index].qty += 1;
+      cart[index].qty += qty;
     } else {
-      cart.push({ id: book._id.toString(), title: book.title, price: book.price, qty: 1 });
+      cart.push({ id: book._id.toString(), title: book.title, price: book.price, qty });
     }
 
     req.session.cart = cart;
