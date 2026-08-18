@@ -1,0 +1,29 @@
+{
+  "name": "bookstore-node-app",
+  "version": "1.0.0",
+  "description": "Responsive online book store website using Node.js and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "bookstore",
+    "node",
+    "express",
+    "mongodb"
+  ],
+  "author": "GitHub Copilot",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.1",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mongodb-memory-server": "^10.0.0",
+    "mongoose": "^8.6.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

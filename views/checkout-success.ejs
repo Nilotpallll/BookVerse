@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<main class="cart-wrap">
+  <div class="success-box">
+    <h2>Order Confirmed!</h2>
+    <p>Thank you for shopping with BookVerse.</p>
+    <p><strong>Order ID:</strong> <%= order.id %></p>
+    <p><strong>Total Paid:</strong> ₹<%= order.total %></p>
+    <p class="small-note"><strong>Delivering to:</strong> <%= order.customer.address %></p>
+    <div class="order-actions">
+      <a href="/catalogue" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

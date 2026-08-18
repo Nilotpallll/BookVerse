@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<main class="section">
+  <div class="container">
+    <div class="catalogue-header">
+      <div>
+        <h2>Book Catalogue</h2>
+      </div>
+      <div class="filter-bar">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter" name="categoryFilter">
+          <option value="all">All</option>
+          <option value="Fiction">Fiction</option>
+          <option value="Self Help">Self Help</option>
+          <option value="Technology">Technology</option>
+          <option value="Philosophy">Philosophy</option>
+          <option value="Classic">Classic</option>
+          <option value="Lifestyle">Lifestyle</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <% books.forEach(book => { %>
+        <article class="book-card" data-category="<%= book.category %>">
+          <img src="<%= book.image %>" alt="<%= book.title %>" />
+          <div class="book-content">
+            <div class="book-meta">
+              <span><%= book.category %></span>
+              <span>⭐ <%= book.rating %></span>
+            </div>
+            <h3><%= book.title %></h3>
+            <p><%= book.author %></p>
+            <div class="price-row">
+              <span class="price">₹<%= book.price %></span>
+              <span class="badge">Available</span>
+            </div>
+            <div class="order-actions">
+              <form action="/cart/add/<%= book._id %>" method="POST">
+                <button type="submit" class="btn btn-primary">Add to Cart</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</main>
+
+<script>
+  const filter = document.getElementById('categoryFilter');
+  const cards = document.querySelectorAll('.book-card');
+
+  filter.addEventListener('change', (event) => {
+    const selected = event.target.value;
+
+    cards.forEach((card) => {
+      const category = card.dataset.category;
+      const matches = selected === 'all' || category === selected;
+      card.style.display = matches ? 'block' : 'none';
+    });
+  });
+</script>
+
+<%- include('partials/footer') %>

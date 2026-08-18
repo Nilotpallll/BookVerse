@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<main class="auth-page">
+  <div class="form-card">
+    <h2>Login to BookVerse</h2>
+
+    <% if (error) { %>
+      <div class="error-message"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter your password" required />
+      </div>
+
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+
+    <div class="form-switch">
+      Don’t have an account? <a href="/register">Register here</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

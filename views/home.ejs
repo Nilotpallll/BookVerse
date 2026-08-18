@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Books that inspire, teach, and entertain.</h1>
+        <p>
+          Explore a curated collection of bestselling novels, technology guides,
+          self-growth reads, and timeless classics — all in one place.
+        </p>
+        <div class="hero-actions">
+          <a href="/catalogue" class="btn btn-primary">Browse Catalogue</a>
+          <a href="/register" class="btn btn-secondary">Create Account</a>
+        </div>
+      </div>
+
+      <div class="hero-book-card">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80" alt="Featured book" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Featured Picks</h2>
+        <p>Handpicked titles that readers love.</p>
+      </div>
+
+      <div class="cards-grid">
+        <% books.forEach(book => { %>
+          <article class="book-card">
+            <img src="<%= book.image %>" alt="<%= book.title %>" />
+            <div class="book-content">
+              <div class="book-meta">
+                <span><%= book.category %></span>
+                <span>⭐ <%= book.rating %></span>
+              </div>
+              <h3><%= book.title %></h3>
+              <p><%= book.author %></p>
+              <div class="price-row">
+                <span class="price">₹<%= book.price %></span>
+                <span class="badge">In Stock</span>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

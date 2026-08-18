@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | BookVerse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <div class="brand">
+          <a href="/">BookVerse</a>
+        </div>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/catalogue">Catalogue</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/cart" class="cart-link">Cart <span class="cart-badge"><%= cartCount || 0 %></span></a>
+          <% if (user) { %>
+            <span class="welcome-user">Hi, <%= user.name %></span>
+            <a href="/logout">Logout</a>
+          <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register" class="btn btn-primary">Register</a>
+          <% } %>
+        </div>
+      </nav>
+    </header>

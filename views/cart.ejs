@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<main class="cart-wrap">
+  <div class="section-heading">
+    <h2>Your Shopping Cart</h2>
+  </div>
+
+  <% if (!cart.length) { %>
+    <div class="info-card">
+      <p>Your cart is empty. Add some books from the catalogue.</p>
+      <div class="order-actions">
+        <a href="/catalogue" class="btn btn-primary">Browse Books</a>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="cart-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Book</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cart.forEach(item => { %>
+            <tr>
+              <td><%= item.title %></td>
+              <td>₹<%= item.price %></td>
+              <td><%= item.qty %></td>
+              <td>₹<%= item.price * item.qty %></td>
+              <td>
+                <form action="/cart/remove/<%= item.id %>" method="POST">
+                  <button class="btn btn-secondary" type="submit">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-box">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Items</span>
+        <span><%= summary.count %></span>
+      </div>
+      <div class="summary-row">
+        <span>Total</span>
+        <strong>₹<%= summary.total %></strong>
+      </div>
+      <div class="order-actions">
+        <a href="/catalogue" class="btn btn-secondary">Continue Shopping</a>
+        <a href="/checkout" class="btn btn-primary">Checkout</a>
+      </div>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>
